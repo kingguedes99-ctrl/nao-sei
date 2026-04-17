@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Surpresa Animada</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    #botao {
+      width: 200px;
+      height: 200px;
+      background: #ff4081;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 22px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+      position: absolute;
+      top: 40%;
+      left: 40%;
+    }
+    #botao:hover { transform: scale(1.1); }
+
+    #mensagem, #containerMaki, #final, #textoRomantico {
+      display: none;
+      text-align: center;
+      color: #fff;
+    }
+
+    #mensagem img { max-width: 300px; margin-top: 20vh; }
+    #mensagem div { font-size: 40px; text-shadow: 0 0 10px #d81b60; }
+
+    #containerMaki {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    #containerMaki img {
+      max-width: 300px;
+      margin-bottom: 15px;
+    }
+    #containerMaki p {
+      font-size: 24px;
+      text-shadow: 0 0 10px #ff4081;
+    }
+
+    #final {
+      font-size: 50px;
+      text-shadow: 0 0 15px #ff4081;
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #textoRomantico {
+      font-size: 24px;
+      line-height: 1.5;
+      max-width: 80%;
+      margin: 0 auto;
+      text-shadow: 0 0 10px #ff4081;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .coração {
+      position: absolute;
+      font-size: 30px;
+      color: red;
+      animation: cair 2s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes cair {
+      0% { transform: translateY(-10vh); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .petala {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      animation: explodir 3s ease-out forwards;
+    }
+    @keyframes explodir {
+      0% { transform: scale(0.5) translate(0,0); opacity: 1; }
+      100% { transform: scale(1.2) translate(var(--x), var(--y)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="botao">Click aqui</div>
+  <div id="mensagem">
+    <img src="yuta y maki.jpg" alt="Yuta e Maki">
+    <div>❤️ Eu te amo muito ❤️</div>
+  </div>
+
+  <!-- Imagem + texto centralizados -->
+  <div id="containerMaki">
+    <img src="maki rainha.jpg" alt="Maki Rainha">
+    <p>para ti, la única persona a la que amo</p>
+  </div>
+
+  <div id="final">mi dulce flor</div>
+
+  <!-- Texto romântico final -->
+  <div id="textoRomantico">
+    Te quiero muchísimo, más de lo que las palabras pueden expresar.<br>
+    Solo quiero decirte una cosa: estoy orgulloso de ti.<br>
+    Me haces sentir tan bien. Siempre estaré aquí.<br>
+    No te sientas solo, puedes molestarme quando quieras, porque me encanta.
+  </div>
+
+  <script>
+    const botao = document.getElementById('botao');
+    const mensagem = document.getElementById('mensagem');
+    const containerMaki = document.getElementById('containerMaki');
+    const final = document.getElementById('final');
+    const textoRomantico = document.getElementById('textoRomantico');
+    let cliqueCount = 0;
+
+    botao.addEventListener('click', () => {
+      botao.style.display = 'none';
+      mensagem.style.display = 'block';
+      criarCoraçõesInfinitos();
+    });
+
+    function criarCoraçõesInfinitos() {
+      setInterval(() => {
+        const coração = document.createElement('div');
+        coração.classList.add('coração');
+        coração.innerHTML = '❤️';
+        coração.style.left = Math.random() * 100 + 'vw';
+        document.body.appendChild(coração);
+        setTimeout(() => coração.remove(), 2000);
+      }, 300);
+    }
+
+    document.addEventListener('click', () => {
+      if (mensagem.style.display === 'block') {
+        cliqueCount++;
+        if (cliqueCount === 5) {
+          mostrarImagemEspecial();
+        }
+      }
+    });
+
+    function mostrarImagemEspecial() {
+      mensagem.style.display = 'none';
+      containerMaki.style.display = 'block';
+
+      setTimeout(() => {
+        containerMaki.style.display = 'none';
+        final.style.display = 'block';
+        explosaoPetalas();
+
+        // Após 3 segundos, troca "mi dulce flor" pelo texto romântico
+        setTimeout(() => {
+          final.style.display = 'none';
+          textoRomantico.style.display = 'block';
+        }, 3000);
+
+      }, 3000);
+    }
+
+    function explosaoPetalas() {
+      for (let i = 0; i < 40; i++) {
+        const petala = document.createElement('img');
+        petala.classList.add('petala');
+        petala.src = "png-clipart-pink-petaled-flower-emoji-sticker-iphone-flower-heart-flower-herbaceous-plant-english.png";
+        petala.style.left = '50%';
+        petala.style.top = '50%';
+        petala.style.setProperty('--x', (Math.random()*400-200) + 'px');
+        petala.style.setProperty('--y', (Math.random()*400-200) + 'px');
+        document.body.appendChild(petala);
+        setTimeout(() => petala.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
